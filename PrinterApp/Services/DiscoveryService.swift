@@ -26,6 +26,8 @@ final class DiscoveryService: NSObject, ObservableObject {
     }
 
     func start() {
+        // Demo mode: fixed sample devices, no network access (and no Local Network prompt).
+        if DemoMode.isOn { return }
         stop()
         isSearching = true
         for type in ServiceType.allCases {
@@ -84,6 +86,10 @@ final class DiscoveryService: NSObject, ObservableObject {
     }
 
     private func rebuild() {
+        if DemoMode.isOn {
+            devices = DemoData.devices
+            return
+        }
         var grouped: [String: Device] = [:]
         // The same device advertises IPP, IPPS and eSCL under one name – group them.
         for record in records.values {

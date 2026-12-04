@@ -7,11 +7,12 @@ import SwiftUI
 struct DevicesView: View {
     @EnvironmentObject private var discovery: DiscoveryService
     @EnvironmentObject private var settings: AppSettings
+    @Binding var path: [Device]
     var openScan: (String) -> Void
     @State private var showAdd = false
 
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $path) {
             List {
                 if discovery.devices.isEmpty {
                     Section {

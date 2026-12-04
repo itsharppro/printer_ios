@@ -18,6 +18,13 @@ final class AppSettings: ObservableObject {
         defaultScannerID = d.string(forKey: "defaultScannerID")
         airPrintURL = d.string(forKey: "airPrintURL")
         airPrintName = d.string(forKey: "airPrintName")
+        if DemoMode.isOn {
+            // Not saved: property observers do not run during init.
+            defaultPrinterID = DemoData.printer.id
+            defaultScannerID = DemoData.printer.id
+            airPrintURL = nil
+            airPrintName = nil
+        }
     }
 
     private func save(_ key: String, _ value: String?) {

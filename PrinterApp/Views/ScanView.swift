@@ -39,7 +39,7 @@ struct ScanView: View {
                         }
                     }
                     Button { showCamera = true } label: { Label("Scan with camera", systemImage: "camera.viewfinder") }
-                        .disabled(!VNDocumentCameraViewController.isSupported)
+                        .disabled(!VNDocumentCameraViewController.isSupported && !DemoMode.isOn)
                 }
 
                 if scanner != nil {
@@ -114,7 +114,16 @@ struct ScanView: View {
                 }
             }
             .navigationTitle("Scan")
-            .onAppear(perform: chooseInitialScanner)
+            .onAppear {
+                chooseInitialScanner()
+                if DemoMode.scene == "scan", pages.isEmpty {
+                    pages = DemoData.scanPages()
+                    info = "2 pages · A4 · 300 dpi · colour"
+                }
+            }
+            .onReceive(NotificationCenter.default.publisher(for: DemoMode.scanNotification)) { _ in
+                Task { await scan() }
+            }
             .onChange(of: preselectedID) { _, _ in chooseInitialScanner() }
             .onChange(of: scannerID) { _, _ in Task { await loadCapabilities() } }
             .onChange(of: discovery.devices) { _, _ in if scannerID == nil { chooseInitialScanner() } }
@@ -147,6 +156,11 @@ struct ScanView: View {
     private func loadCapabilities() async {
         capabilities = nil
         error = nil
+        if DemoMode.isOn, scanner != nil {
+            capabilities = DemoData.scannerCapabilities
+            scanSettings.source = .feederDuplex
+            return
+        }
         guard let url = scanner?.scanURL else { return }
         loadingCaps = true
         defer { loadingCaps = false }
@@ -165,6 +179,18 @@ struct ScanView: View {
     }
 
     private func scan() async {
+        if DemoMode.isOn {
+            scanning = true
+            pageCount = 0
+            error = nil
+            for page in 1...2 {
+                pageCount = page
+                try? await Task.sleep(nanoseconds: 1_300_000_000)
+            }
+            withAnimation { pages += DemoData.scanPages() }
+            scanning = false
+            return
+        }
         guard let url = scanner?.scanURL, let caps = capabilities else { return }
         scanning = true
         pageCount = 0
