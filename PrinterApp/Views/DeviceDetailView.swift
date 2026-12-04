@@ -119,6 +119,10 @@ struct DeviceDetailView: View {
     }
 
     private func load() async {
+        if DemoMode.isOn {
+            if device.isPrinter { status = DemoData.status(for: device) }
+            return
+        }
         guard let url = device.printURL else { return }
         loading = true
         defer { loading = false }

@@ -22,7 +22,12 @@ final class DocumentStore: ObservableObject {
 
     init(folder: URL? = nil) {
         let documents = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
-        self.folder = folder ?? documents.appendingPathComponent("Scans", isDirectory: true)
+        if folder == nil, DemoMode.isOn {
+            self.folder = DemoData.demoFolder
+            DemoData.seedDocuments(in: self.folder)
+        } else {
+            self.folder = folder ?? documents.appendingPathComponent("Scans", isDirectory: true)
+        }
         try? FileManager.default.createDirectory(at: self.folder, withIntermediateDirectories: true)
         reload()
     }

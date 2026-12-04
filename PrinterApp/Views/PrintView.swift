@@ -102,6 +102,11 @@ struct PrintView: View {
             }
             .onAppear {
                 if target == "dialog", let id = settings.defaultPrinterID, discovery.device(id: id) != nil { target = id }
+                if DemoMode.isOn, items.isEmpty {
+                    items = store.documents.prefix(2).map { PrintItem(title: $0.name, content: .file($0.url)) }
+                    items += DemoData.scanPages().enumerated().map { PrintItem(title: "Photo \($0.offset + 1)", content: .image($0.element)) }
+                    options.duplex = true
+                }
             }
         }
     }

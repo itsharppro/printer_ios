@@ -1,0 +1,9 @@
+{
+  "id" : "f080ee26-4588-46da-bf20-1f80fe768ec2",
+  "targets" : [
+    {
+      "id" : "c376fd98-b05e-4462-a703-433a0a97d2f7",
+      "name" : "PrinterApp"
+    }
+  ]
+}
