@@ -122,7 +122,7 @@ Made by ITSharpPRO – IT Pro Software Development · itsharppro.com
 ## App Review information
 
 - **Sign-in required:** no (the app has no login).
-- **Contact:** Andrii Voznesenskyi, +48 730 734 518, av@kompea.pl.
+- **Contact:** Andrii Voznesenskyi, +48 730 734 518.
 - **Notes:**
 
 ```

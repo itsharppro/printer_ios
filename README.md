@@ -114,7 +114,7 @@ only to printers and scanners on the same network.
 | | |
 |---|---|
 | **Owner** | ITSharpPRO – IT Pro Software Development · [itsharppro.com](https://itsharppro.com) · [info@itsharppro.com](mailto:info@itsharppro.com) |
-| **Author** | Andrii Voznesenskyi · [@SaintAngeLs](https://github.com/SaintAngeLs) · [@AlexCoreLabs](https://github.com/AlexCoreLabs) · [av@kompea.pl](mailto:av@kompea.pl) |
+| **Author** | Andrii Voznesenskyi · [@SaintAngeLs](https://github.com/SaintAngeLs) · [@AlexCoreLabs](https://github.com/AlexCoreLabs) |
 | **App Store** | Seller: Andrii Voznesenskyi · App ID 6842963563 · bundle `com.itsharppro.printer` |
 
 ## License
